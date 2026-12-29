@@ -52,6 +52,12 @@ def apply(engine: Path) -> None:
         sub(main / "res/values/colors.xml",
             rf'(<color name="{name}">)[^<]*(</color>)', rf"\g<1>{value}\g<2>")
 
+    # Crimson accents and dark dialogs.
+    sub(main / "res/values/styles.xml", r'(<item name="windowNoTitle">true</item>)',
+        r'\g<1>\n        <item name="colorPrimary">#DC143C</item>'
+        r'\n        <item name="colorAccent">#DC143C</item>'
+        r'\n        <item name="alertDialogTheme">@style/BloodDialog</item>')
+
     manifest = main / "AndroidManifest.xml"
     sub(manifest, r'android:icon="@mipmap/ic_launcher"', 'android:icon="@drawable/ic_blood"')
     sub(manifest, r'android:roundIcon="@mipmap/ic_launcher_round"',
