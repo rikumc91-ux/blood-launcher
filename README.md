@@ -12,7 +12,7 @@ On a PC with JDK 17, Android SDK 35 and Gradle 8.9: `gradle :app:assembleDebug`
 | Part | State |
 |---|---|
 | Manifest parsing, library rules, verified downloads, path safety | Tested (6 checks) |
-| Android home screen, icon, APK build | Written, never compiled or run |
+| Android home screen, icon, APK build | Builds in GitHub Actions, not yet tested on a device |
 | Game assets, Microsoft login, Java runtime, renderer, game launch | Not built |
 | Controls, mods, wardrobe, 3D character, Discord presence, crash tools, settings | Not built |
 
