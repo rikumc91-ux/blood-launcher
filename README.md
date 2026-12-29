@@ -17,3 +17,7 @@ and client ID, not one registered for Blood Launcher.
 `app/` and `core/` are the earlier prototype and are not part of the APK.
 
 Not affiliated with Mojang or Microsoft.
+
+## Free to use
+Downloading and opening Blood Launcher is free and needs no account. Playing requires a
+Microsoft account that owns Minecraft: Java Edition.

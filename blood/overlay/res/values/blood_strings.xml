@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="blood_access_info">No account needed: open the launcher, change settings, edit controls and share logs.\n\nNeeds a Microsoft account that owns Java Edition: Play, local accounts, mod installers, modpacks and the game folder.</string>
+</resources>

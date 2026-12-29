@@ -58,6 +58,10 @@ def apply(engine: Path) -> None:
         r'\n        <item name="colorAccent">#DC143C</item>'
         r'\n        <item name="alertDialogTheme">@style/BloodDialog</item>')
 
+    # Tell guests why Play asks them to sign in.
+    sub(main / "res/values/strings.xml", r'(<string name="no_saved_accounts">)[^<]*(</string>)',
+        r"\g<1>To play, sign in with a Microsoft account that owns Java Edition.\g<2>")
+
     manifest = main / "AndroidManifest.xml"
     sub(manifest, r'android:icon="@mipmap/ic_launcher"', 'android:icon="@drawable/ic_blood"')
     sub(manifest, r'android:roundIcon="@mipmap/ic_launcher_round"',
