@@ -1,4 +1,4 @@
-# Blood Launcher 0.1.0
+# Blood Launcher 0.2.0
 
 Java Edition. Reimagined for Mobile.
 
@@ -16,8 +16,7 @@ On a PC with JDK 17, Android SDK 35 and Gradle 8.9: `gradle :app:assembleDebug`
 | Game assets, Microsoft login, Java runtime, renderer, game launch | Not built |
 | Controls, mods, wardrobe, 3D character, Discord presence, crash tools, settings | Not built |
 
-The home screen is a plain first version, not yet the premium design (no glass blur,
-animations or floating effects).
+The home screen has animated embers, translucent panels, search and download progress.
 
 ## Licensing
 No code was copied from PojavLauncher, Amethyst or CS Launcher. Gson (Apache-2.0) is a
