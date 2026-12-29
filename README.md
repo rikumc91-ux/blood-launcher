@@ -1,26 +1,19 @@
-# Blood Launcher 0.2.0
+# Blood Launcher
 
 Java Edition. Reimagined for Mobile.
 
-## Build the APK
-On GitHub (no PC needed): upload these files to a new repository (keep the hidden
-`.github` folder), open **Actions**, run **Build debug APK**, then download the artifact.
+Built on [Amethyst-Android](https://github.com/AngelAuraMC/Amethyst-Android), which
+descends from PojavLauncher. The engine is LGPL-3.0; its bundled components keep their
+own licenses. Credit for the engine belongs to those authors.
 
-On a PC with JDK 17, Android SDK 35 and Gradle 8.9: `gradle :app:assembleDebug`
+## How it builds
+The GitHub workflow checks out Amethyst at a pinned commit, runs `blood/apply.py`
+(name, icon, colors, home screen) and publishes the APK under Releases.
 
 ## Status
-| Part | State |
-|---|---|
-| Manifest parsing, library rules, verified downloads, path safety | Tested (6 checks) |
-| Android home screen, icon, APK build | Builds in GitHub Actions, not yet tested on a device |
-| Game assets, Microsoft login, Java runtime, renderer, game launch | Not built |
-| Controls, mods, wardrobe, 3D character, Discord presence, crash tools, settings | Not built |
+The APK has not been tested on a device. Microsoft sign-in is Amethyst's own method
+and client ID, not one registered for Blood Launcher.
 
-The home screen has animated embers, translucent panels, search and download progress.
+`app/` and `core/` are the earlier prototype and are not part of the APK.
 
-## Licensing
-No code was copied from PojavLauncher, Amethyst or CS Launcher. Gson (Apache-2.0) is a
-dependency. Reusing GPL-3.0 code later (CS Launcher is GPL-3.0) means releasing
-Blood Launcher under GPL-3.0.
-
-Not affiliated with Mojang or Microsoft. Game files are not included.
+Not affiliated with Mojang or Microsoft.

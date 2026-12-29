@@ -4,27 +4,49 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: blood-launcher
+      - name: Check out the Amethyst engine (pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: AngelAuraMC/Amethyst-Android
+          ref: b0c24f8b7646aeda6dba23bdbb1c71d778ef904f
+          submodules: recursive
+          path: engine
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
+      - name: Get Java 8 runtime for Android
+        uses: dawidd6/action-download-artifact@v9
+        with:
+          repo: AngelAuraMC/angelauramc-openjdk-build
+          workflow: build.yml
+          branch: buildjre8
+          workflow_conclusion: completed
+          name: jre8-pojav
+          path: engine/app_pojavlauncher/src/main/assets/components/jre
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
-      - run: gradle :app:assembleDebug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: BloodLauncher-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          validate-wrappers: false
+          gradle-version: "9.6.1"
+      - name: Apply Blood branding
+        run: python3 blood-launcher/blood/apply.py engine
+      - name: Build
+        working-directory: engine
+        run: |
+          ./scripts/languagelist_updater.sh
+          gradle :app_pojavlauncher:assembleDebug
       - name: Publish APK as a pre-release
+        working-directory: blood-launcher
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk BloodLauncher-debug.apk
-          gh release create "debug-${{ github.run_number }}" BloodLauncher-debug.apk \
+          cp ../engine/app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk BloodLauncher.apk
+          gh release create "debug-${{ github.run_number }}" BloodLauncher.apk \
             --prerelease --target "$GITHUB_SHA" \
             --title "Blood Launcher debug ${{ github.run_number }}" \
-            --notes "Debug build. It cannot launch Minecraft yet."
+            --notes "Built on Amethyst-Android (LGPL-3.0) at b0c24f8. Source: this repository plus https://github.com/AngelAuraMC/Amethyst-Android"
